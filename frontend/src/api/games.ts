@@ -1,7 +1,15 @@
-export type Game = { title: string; tags: string[] }
+export type Game = {
+  id: number
+  title: string
+  english: string
+  platforms: string
+  tags: string
+  reason: string
+  caution: string
+}
 
-export async function searchGames(q: string, signal: AbortSignal): Promise<Game[]> {
-  const response = await fetch('/api/v1/games?' + new URLSearchParams({ q }), { signal })
-  if (!response.ok) throw new Error(String(response.status))
-  return response.json()
+export async function loadPicks(signal: AbortSignal): Promise<Game[]> {
+  const res = await fetch('/api/v1/picks', {signal})
+  if (!res.ok) throw new Error(String(res.status))
+  return res.json()
 }

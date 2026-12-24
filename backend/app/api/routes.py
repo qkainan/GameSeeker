@@ -1,8 +1,14 @@
 from fastapi import APIRouter, Query
 
 from app.catalog.service import Game, search_games
+from app.catalog.library import PICKS, Pick
 
 router = APIRouter()
+
+
+@router.get("/picks")
+def picks() -> tuple[Pick, ...]:
+    return PICKS
 
 
 @router.get("/health")

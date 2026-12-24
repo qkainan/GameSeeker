@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from .library import PICKS
 
 
 @dataclass(frozen=True)
@@ -7,12 +8,7 @@ class Game:
     tags: tuple[str, ...]
 
 
-# Local fixtures for testing the API contract.
-GAMES = (
-    Game("星露谷物语", ("经营", "种田", "合作")),
-    Game("空洞骑士", ("探索", "动作", "单人")),
-    Game("双人成行", ("合作", "解谜", "冒险")),
-)
+GAMES = tuple(Game(p.title, tuple(p.tags.split())) for p in PICKS)
 
 
 def search_games(query: str) -> list[Game]:

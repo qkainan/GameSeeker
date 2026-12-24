@@ -1,0 +1,9 @@
+body { margin: 0; background: #10171b; color: #eff9f7; font: 16px system-ui; }
+main { width: min(90%, 680px); margin: 10vh auto; }
+strong { color: #73eac5; }
+h1 { font-size: clamp(32px, 6vw, 52px); margin: 56px 0 24px; }
+input, article { background: #1a252b; padding: 20px; border-radius: 14px; }
+input { width: 100%; box-sizing: border-box; border: 1px solid #54716b; color: inherit; font: inherit; outline-color: #73eac5; }
+article { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+p, span { font-size: 14px; color: #a7bbb9; }
+p { margin: 32px 0 12px; }
